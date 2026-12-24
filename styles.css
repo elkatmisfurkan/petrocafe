@@ -18,7 +18,7 @@
   --ok: #34d399;
   --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --radius: 18px;
-  --header-h: 62px;
+  --header-h: 68px;
 }
 
 *, *::before, *::after {
@@ -77,25 +77,25 @@ button, input, textarea {
   max-width: 1180px;
   height: 100%;
   margin: 0 auto;
-  padding: 0 14px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .brand-link {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   text-decoration: none;
   min-width: 0;
 }
 
 .brand-icon-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
   background: #000;
   border: 1px solid rgba(246, 218, 148, 0.5);
   display: flex;
@@ -113,8 +113,9 @@ button, input, textarea {
 }
 
 .brand-wordmark {
-  height: 24px;
+  height: 36px;
   width: auto;
+  max-width: 46vw;
   display: block;
   mix-blend-mode: lighten;
   object-fit: contain;
@@ -123,24 +124,29 @@ button, input, textarea {
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
 .table-pill {
   height: 34px;
-  padding: 0 11px;
+  padding: 0 10px;
   border-radius: 99px;
   border: 1px solid var(--border-strong);
   background: rgba(212, 163, 89, 0.11);
   color: var(--gold-light);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
   white-space: nowrap;
+}
+
+@media (max-width: 370px) {
+  .brand-icon-box { width: 38px; height: 38px; }
+  .brand-wordmark { height: 31px; }
 }
 
 .tp-dot {
@@ -1288,6 +1294,8 @@ button, input, textarea {
  * 9. TABLET & MASAÜSTÜ UYUMU
  * ------------------------------------------------------------------ */
 @media (min-width: 600px) {
+  .brand-icon-box { width: 46px; height: 46px; }
+  .brand-wordmark { height: 42px; max-width: none; }
   .ia-label { display: inline; }
   .product-list { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .sheet {
@@ -1304,8 +1312,9 @@ button, input, textarea {
 }
 
 @media (min-width: 960px) {
+  .top-bar { height: 74px; }
   .top-bar-inner { padding: 0 24px; }
-  .brand-wordmark { height: 28px; }
+  .brand-wordmark { height: 46px; }
   .menu-layout {
     padding: 0 24px 48px;
     display: grid;
