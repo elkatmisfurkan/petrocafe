@@ -1269,6 +1269,36 @@ window.closeBillModal = function () {
   document.getElementById('billModalCard').classList.add('hidden');
 };
 
+window.openQrModal = function () {
+  document.getElementById('qrModalBackdrop').classList.remove('hidden');
+  document.getElementById('qrModalCard').classList.remove('hidden');
+};
+
+window.closeQrModal = function () {
+  document.getElementById('qrModalBackdrop').classList.add('hidden');
+  document.getElementById('qrModalCard').classList.add('hidden');
+};
+
+window.shareMenuLink = async function () {
+  const shareUrl = window.location.origin + window.location.pathname;
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'PETRO CAFE by Çağlar',
+        text: 'Dijital Menü & Sipariş',
+        url: shareUrl
+      });
+      return;
+    } catch (_) {}
+  }
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    showToast('✦', 'Menü bağlantısı kopyalandı.');
+  } catch (_) {
+    showToast('✦', shareUrl);
+  }
+};
+
 window.sendBillRequest = async function (paymentTypeLabel) {
   window.closeBillModal();
   await transmitPayloadSilently('/api/call-waiter', 'call', {

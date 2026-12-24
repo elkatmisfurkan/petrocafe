@@ -139,6 +139,15 @@
     <!-- Sade Marka Alt Bilgisi -->
     <footer class="mini-footer">
       <span>PETRO CAFE <em>by Çağlar</em></span>
+      <button type="button" class="qr-mini-btn" onclick="window.openQrModal()" aria-label="QR Göster">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <path d="M14 14h3v3h-3zM20 14v3M14 20h7M20 20h0"/>
+        </svg>
+        <span>QR Göster</span>
+      </button>
     </footer>
 
     <!-- Mobil Yüzen Sepet Çubuğu -->
@@ -270,6 +279,25 @@
         <strong>Nakit</strong>
         <span>Masaya hesap</span>
       </button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Sade QR Göster Modalı -->
+  <div id="qrModalBackdrop" class="backdrop hidden" onclick="window.closeQrModal()"></div>
+  <div id="qrModalCard" class="center-modal small hidden" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div>
+        <span class="eyebrow">MENÜ QR</span>
+        <h3>Menüyü Paylaş</h3>
+      </div>
+      <button type="button" class="circle-close" onclick="window.closeQrModal()" aria-label="Kapat">✕</button>
+    </div>
+    <div class="qr-modal-body">
+      <img src="petrocafe_qr.png" alt="PETRO CAFE QR Kod" class="qr-modal-img" loading="lazy" />
+      <div class="qr-modal-actions">
+        <a href="petrocafe_qr.png" download="petrocafe_qr.png" class="qr-act-btn primary">QR İndir</a>
+        <button type="button" class="qr-act-btn" onclick="window.shareMenuLink()">Paylaş</button>
+      </div>
     </div>
   </div>
 
