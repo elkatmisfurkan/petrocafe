@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PETROCAFE RESERVE | Dijital Menü & Masa Siparişi</title>
+  <link rel="icon" type="image/png" href="logo-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Luxury Lighting -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb orb-gold"></div>
+    <div class="ambient-orb orb-espresso"></div>
+  </div>
+
+  <div id="viewportWrapper" class="viewport-wrapper">
+    <!-- Sticky Glass Navigation Header -->
+    <header class="luxury-navbar">
+      <div class="navbar-inner">
+        <div class="brand-lockup" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+          <div class="brand-monogram">
+            <img
+              src="logo-icon.png"
+              alt="PetroCafe"
+              class="brand-monogram-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+            />
+            <span class="monogram-letter" style="display:none;">P</span>
+          </div>
+          <div class="brand-titles">
+            <div class="brand-overline">ÇAĞLAR PETROL · ROASTERY & KITCHEN</div>
+            <h1 class="brand-main-title">PETRO<span>CAFE</span> <em>Reserve</em></h1>
+          </div>
+        </div>
+
+        <div class="navbar-controls">
+          <!-- Interactive Table Badge (For Customer & Waiter) -->
+          <button class="table-selector-pill" onclick="window.openTableModal()" title="Masa Seçimi">
+            <span class="table-icon-wrap">🪑</span>
+            <div class="table-pill-copy">
+              <span class="table-pill-sub">SERVİS MASASI</span>
+              <strong id="activeTableName">Masa 1</strong>
+            </div>
+            <span class="table-pill-chevron">▾</span>
+          </button>
+
+          <!-- Waiter Quick Call -->
+          <button class="nav-action-chip" onclick="window.triggerQuickCall('waiter')" title="Masaya Garson Çağır">
+            <span>🛎️</span>
+            <span class="chip-label">Garson Çağır</span>
+          </button>
+
+          <!-- Bill Quick Call -->
+          <button class="nav-action-chip" onclick="window.openBillModal()" title="Masaya Hesap İste">
+            <span>💳</span>
+            <span class="chip-label">Hesap İste</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cinematic Editorial Hero Section -->
+    <section class="hero-showcase">
+      <div class="hero-backdrop">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85"
+          alt="PetroCafe Specialty Coffee"
+          class="hero-bg-image"
+          onerror="this.style.display='none'"
+        />
+        <div class="hero-overlay-gradient"></div>
+      </div>
+
+      <div class="hero-content-grid">
+        <div class="hero-copy-col">
+          <div class="hero-kicker">
+            <span class="kicker-gem">✦</span>
+            <span>ARTISAN ESPRESSO BAR & GOURMET KITCHEN</span>
+          </div>
+          <h2 class="hero-headline">
+            Kokusuyla Büyüleyen Kahveler,<br />
+            <span>Masanıza Özel</span> Hazırlanan Tatlar.
+          </h2>
+          <p class="hero-lead">
+            Seçkin kahve çekirdeklerinden taze çekilen imza espressolarımız, her gün taze hazırlanan Belçika çikolatalı tatlılarımız ve gurme sıcak mutfak lezzetlerimizle keyifli bir mola.
+          </p>
+
+          <div class="hero-Feature-pills">
+            <div class="feature-pill">
+              <span class="fp-icon">☕</span>
+              <div>
+                <strong>%100 Specialty Arabica</strong>
+                <span>Taze Kavrum Çekirdek</span>
+              </div>
+            </div>
+            <div class="feature-pill">
+              <span class="fp-icon">🍰</span>
+              <div>
+                <strong>Günlük Taze Patisserie</strong>
+                <span>Belçika Çikolatası & Artisan</span>
+              </div>
+            </div>
+            <div class="feature-pill">
+              <span class="fp-icon">🍔</span>
+              <div>
+                <strong>Gurme Sıcak Mutfak</strong>
+                <span>Sipariş Anında Hazırlanır</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Spotlight Card -->
+        <div class="hero-spotlight-card" id="heroSpotlightCard" onclick="window.openSpotlightProduct()">
+          <div class="spotlight-ribbon">✦ BARİSTA'NIN İMZA SEÇKİSİ</div>
+          <div class="spotlight-img-wrap">
+            <img
+              id="heroSpotlightImg"
+              src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=85"
+              alt="Reserve Spanish Latte"
+            />
+            <div class="spotlight-price-tag" id="heroSpotlightPrice">135 ₺</div>
+          </div>
+          <div class="spotlight-body">
+            <div class="spotlight-meta">
+              <span id="heroSpotlightKcal">🔥 210 kcal</span>
+              <span id="heroSpotlightPrep">⏱️ 4 dk servis</span>
+              <span>⭐ 4.9</span>
+            </div>
+            <h3 id="heroSpotlightTitle">Reserve Spanish Velvet Latte</h3>
+            <p id="heroSpotlightDesc">Çift shot Colombia espresso, yoğunlaştırılmış ipeksi süt kreması ve hafif karamelize esmer şeker dokunuşu.</p>
+            <div class="spotlight-cta-row">
+              <span class="customize-hint">Süt & Boyut Seçimiyle</span>
+              <button class="spotlight-add-btn" onclick="event.stopPropagation(); window.openSpotlightProduct()">
+                Özelleştir & Ekle +
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Service Strip -->
+    <section class="service-concierge-strip">
+      <div class="concierge-inner">
+        <div class="concierge-title">
+          <span class="concierge-dot"></span>
+          <strong>MASA HİZMETLERİ</strong>
+          <span class="concierge-sub">Tek dokunuşla masanıza servis talep edebilirsiniz</span>
+        </div>
+        <div class="concierge-actions">
+          <button class="concierge-btn" onclick="window.triggerQuickCall('waiter')">
+            <span>🛎️</span> Garson Çağır
+          </button>
+          <button class="concierge-btn" onclick="window.openBillModal()">
+            <span>🧾</span> Hesap İste
+          </button>
+          <button class="concierge-btn" onclick="window.triggerQuickCall('water')">
+            <span>💧</span> Su & Peçete İste
+          </button>
+          <button class="concierge-btn" onclick="window.triggerQuickCall('charcoal')">
+            <span>✨</span> Masa Servisi
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chef's Signature Carousel -->
+    <section class="signature-carousel-section">
+      <div class="section-header-row">
+        <div>
+          <span class="section-eyebrow">ÖNE ÇIKAN LEZZETLER</span>
+          <h3 class="section-title">Şefin & Baristanın İmza Koleksiyonu</h3>
+        </div>
+        <div class="carousel-nav-btns">
+          <button class="carousel-arrow" onclick="window.scrollSignatureCarousel(-1)" aria-label="Sol">‹</button>
+          <button class="carousel-arrow" onclick="window.scrollSignatureCarousel(1)" aria-label="Sağ">›</button>
+        </div>
+      </div>
+      <div id="signatureCarousel" class="signature-carousel-track"></div>
+    </section>
+
+    <!-- Main Menu Workspace: Filter Bar + 2-Column Layout -->
+    <main class="menu-workspace">
+      <div class="menu-main-column">
+        <!-- Sticky Search & Category Filter Bar -->
+        <div class="sticky-filter-bar">
+          <div class="search-field-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="menuSearchInput"
+              placeholder="Kahve, tatlı, burger, soğuk içecek veya içerik ara..."
+              autocomplete="off"
+            />
+            <button id="clearSearchBtn" class="clear-search-btn hidden" onclick="window.clearSearch()">✕</button>
+          </div>
+          <div id="categoryTabsTrack" class="category-tabs-track"></div>
+        </div>
+
+        <!-- Active Category Headline -->
+        <div class="active-category-banner">
+          <div>
+            <h3 id="currentCategoryTitle">Tüm Koleksiyon</h3>
+            <p id="currentCategorySubtitle">Taze kavrulmuş kahveler, el yapımı tatlılar ve sıcak mutfak lezzetleri</p>
+          </div>
+          <span id="menuCountBadge" class="menu-count-pill">22 Lezzet</span>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div id="productGrid" class="luxury-product-grid"></div>
+      </div>
+
+      <!-- Desktop Sticky Order & Table Tray (Right Column) -->
+      <aside class="desktop-order-sidebar">
+        <div class="sidebar-glass-card">
+          <div class="sidebar-header">
+            <div>
+              <span class="sidebar-eyebrow">SİPARİŞ TEPSİSİ</span>
+              <h4 id="sidebarTableTitle">Masa 1 Siparişiniz</h4>
+            </div>
+            <button type="button" class="utility-btn gold-outline" onclick="window.openTableModal()">
+              🪑 Masa Değiştir
+            </button>
+          </div>
+
+          <!-- Active Live Order Status Tracker (If an order was sent) -->
+          <div id="sidebarLiveTracker" class="sidebar-live-tracker hidden">
+            <div class="tracker-top">
+              <span class="tracker-pulse"></span>
+              <strong id="trackerStatusHeadline">Siparişiniz Alındı</strong>
+              <span id="trackerOrderCode" class="tracker-code">#101</span>
+            </div>
+            <div class="tracker-steps-mini">
+              <div class="ts-step active" id="tsStep1">1. Alındı</div>
+              <div class="ts-step" id="tsStep2">2. Hazırlanıyor</div>
+              <div class="ts-step" id="tsStep3">3. Serviste</div>
+            </div>
+          </div>
+
+          <!-- Cart Items List inside Sidebar -->
+          <div id="sidebarCartList" class="sidebar-cart-list"></div>
+
+          <!-- Quick Preference Tags -->
+          <div class="sidebar-preferences">
+            <div class="pref-label">Hızlı Servis Tercihleri</div>
+            <div class="pref-chips" id="sidebarQuickChips">
+              <button type="button" class="pref-chip" onclick="window.toggleQuickNote(this, 'Az Şekerli')">Az Şekerli</button>
+              <button type="button" class="pref-chip" onclick="window.toggleQuickNote(this, 'Laktozsuz Süt')">Laktozsuz Süt</button>
+              <button type="button" class="pref-chip" onclick="window.toggleQuickNote(this, 'Buzsuz')">Buzsuz</button>
+              <button type="button" class="pref-chip" onclick="window.toggleQuickNote(this, 'Yanında Su İle')">Yanında Su</button>
+              <button type="button" class="pref-chip" onclick="window.toggleQuickNote(this, 'Paket / Take-Away')">Take-Away</button>
+            </div>
+            <div class="sidebar-inputs">
+              <input type="text" id="sidebarGuestName" placeholder="İsminiz veya Garson Notu (İsteğe bağlı)" class="luxury-input" />
+              <textarea id="sidebarOrderNote" rows="2" placeholder="Baristaya veya mutfağa özel notunuz..." class="luxury-textarea"></textarea>
+            </div>
+          </div>
+
+          <!-- Sidebar Totals & Submit -->
+          <div class="sidebar-footer">
+            <div class="total-breakdown">
+              <div class="tb-row">
+                <span>Servis Noktası</span>
+                <strong id="sidebarServiceTarget">Masa 1</strong>
+              </div>
+              <div class="tb-row grand">
+                <span>Toplam Tutar</span>
+                <strong id="sidebarTotalAmount">0.00 ₺</strong>
+              </div>
+            </div>
+            <button id="sidebarSubmitBtn" class="luxury-submit-btn" onclick="window.submitOrder()" disabled>
+              <span>Siparişi Onayla & Gönder</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Luxury Brand Footer -->
+    <footer class="luxury-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="brand-monogram small"><span>P</span></div>
+          <div>
+            <strong>PETROCAFE RESERVE · ÇAĞLAR PETROL</strong>
+            <p>7/24 Taze Kavrum Kahve, Artisan Tatlı & Sıcak Mutfak Deneyimi</p>
+          </div>
+        </div>
+        <div class="footer-badges">
+          <span class="f-badge">☕ %100 Arabica Espresso</span>
+          <span class="f-badge">🍰 Günlük Taze Patisserie</span>
+          <span class="f-badge">🍽️ Masaya Özel Servis</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Floating Bottom Cart Bar -->
+    <div id="mobileCartDock" class="mobile-cart-dock hidden">
+      <button class="mobile-cart-trigger" onclick="window.openMobileCartSheet()">
+        <div class="mct-left">
+          <span id="mobileCartCount" class="mct-badge">0</span>
+          <div class="mct-text">
+            <strong>Sipariş Tepsisini Gör</strong>
+            <span id="mobileCartTableSub">Masa 1</span>
+          </div>
+        </div>
+        <div class="mct-right">
+          <strong id="mobileCartTotal">0.00 ₺</strong>
+          <span class="mct-chevron">▲</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 1: BARISTA PRODUCT CUSTOMIZATION SHEET (Boyut, Süt, Ekstra)
+       ======================================================================= -->
+  <div id="productModalBackdrop" class="modal-backdrop hidden" onclick="window.closeProductModal()"></div>
+  <div id="productModalSheet" class="luxury-modal-sheet hidden" role="dialog" aria-modal="true">
+    <button class="modal-floating-close" onclick="window.closeProductModal()">✕</button>
+    <div class="p-modal-hero">
+      <img id="pModalImg" src="" alt="" />
+      <div class="p-modal-hero-gradient"></div>
+      <div class="p-modal-badges">
+        <span id="pModalCategoryBadge" class="p-badge-gold">İMZA KAHVE</span>
+        <span id="pModalMetaBadge" class="p-badge-glass">⏱️ 4 dk · 🔥 190 kcal</span>
+      </div>
+    </div>
+
+    <div class="p-modal-content">
+      <div class="p-modal-title-row">
+        <h3 id="pModalTitle">Ürün Adı</h3>
+        <div id="pModalBasePrice" class="p-modal-price">125 ₺</div>
+      </div>
+      <p id="pModalDesc" class="p-modal-desc"></p>
+
+      <!-- Dynamic Customization Groups -->
+      <div id="pModalCustomOptions" class="p-custom-groups"></div>
+
+      <!-- Item Special Note -->
+      <div class="p-custom-group">
+        <div class="pcg-header">
+          <strong>Bu Ürüne Özel Not</strong>
+          <span>İsteğe bağlı</span>
+        </div>
+        <input
+          type="text"
+          id="pModalItemNote"
+          class="luxury-input"
+          placeholder="Örn: Çok sıcak olsun, çikolata sosu bol olsun..."
+        />
+      </div>
+    </div>
+
+    <div class="p-modal-footer">
+      <div class="qty-stepper-luxury">
+        <button type="button" onclick="window.adjustModalQty(-1)">−</button>
+        <span id="pModalQty">1</span>
+        <button type="button" onclick="window.adjustModalQty(1)">+</button>
+      </div>
+      <button type="button" class="luxury-submit-btn modal-add-cta" onclick="window.confirmProductModalAdd()">
+        <span>Tepsiye Ekle</span>
+        <strong id="pModalComputedTotal">125.00 ₺</strong>
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: MOBILE CART & CHECKOUT SHEET
+       ======================================================================= -->
+  <div id="mobileCartBackdrop" class="modal-backdrop hidden" onclick="window.closeMobileCartSheet()"></div>
+  <div id="mobileCartSheet" class="luxury-modal-sheet cart-sheet hidden">
+    <div class="sheet-top-bar">
+      <div>
+        <span class="sidebar-eyebrow">SİPARİŞ ÖZETİ</span>
+        <h3 id="mSheetTableTitle">Masa 1 Adisyonu</h3>
+      </div>
+      <button class="modal-close-circle" onclick="window.closeMobileCartSheet()">✕</button>
+    </div>
+
+    <div id="mobileCartItemsContainer" class="m-cart-items-scroll"></div>
+
+    <div class="m-cart-notes-area">
+      <input type="text" id="mobileGuestName" class="luxury-input" placeholder="İsminiz veya Garson Notu (İsteğe bağlı)" />
+      <textarea id="mobileOrderNote" rows="2" class="luxury-textarea" placeholder="Baristaya veya mutfağa notunuz..."></textarea>
+    </div>
+
+    <div class="p-modal-footer">
+      <div class="m-sheet-total-col">
+        <span>Toplam</span>
+        <strong id="mobileSheetGrandTotal">0.00 ₺</strong>
+      </div>
+      <button id="mobileSubmitBtn" class="luxury-submit-btn" onclick="window.submitOrder()">
+        <span>Siparişi Gönder</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: TABLE SELECTION MODAL (Salon, Bahçe & Paket - Müşteri ve Garson İçin)
+       ======================================================================= -->
+  <div id="tableModalBackdrop" class="modal-backdrop hidden" onclick="window.closeTableModal()"></div>
+  <div id="tableModalCard" class="luxury-center-modal hidden">
+    <div class="sheet-top-bar">
+      <div>
+        <span class="sidebar-eyebrow">MASA & BÖLÜM SEÇİMİ</span>
+        <h3>Servis Masasını Seçin</h3>
+      </div>
+      <button class="modal-close-circle" onclick="window.closeTableModal()">✕</button>
+    </div>
+    <p class="modal-helper-text">
+      Masanızdaki QR kodu okuttuğunuzda masa numaranız otomatik seçilir. Garson siparişlerinde veya masa değişikliğinde aşağıdan seçim yapabilirsiniz.
+    </p>
+    <div id="tableSelectorGrid"></div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 4: BILL REQUEST MODAL (Nakit / Kredi Kartı POS)
+       ======================================================================= -->
+  <div id="billModalBackdrop" class="modal-backdrop hidden" onclick="window.closeBillModal()"></div>
+  <div id="billModalCard" class="luxury-center-modal small hidden">
+    <div class="sheet-top-bar">
+      <div>
+        <span class="sidebar-eyebrow">HESAP TALEBİ</span>
+        <h3>Ödeme Tercihiniz Nedir?</h3>
+      </div>
+      <button class="modal-close-circle" onclick="window.closeBillModal()">✕</button>
+    </div>
+    <p class="modal-helper-text">
+      Tercihinizi seçtiğinizde garsonumuz adisyonunuzla birlikte masanıza gelecektir.
+    </p>
+    <div class="bill-choice-grid">
+      <button class="bill-choice-btn" onclick="window.sendBillRequest('Kredi Kartı (Masaya POS Cihazı)')">
+        <span class="bc-icon">💳</span>
+        <strong>Kredi Kartı / POS</strong>
+        <span>Masaya POS cihazı gelsin</span>
+      </button>
+      <button class="bill-choice-btn" onclick="window.sendBillRequest('Nakit Ödeme')">
+        <span class="bc-icon">💵</span>
+        <strong>Nakit Ödeme</strong>
+        <span>Hesap fişi masaya gelsin</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="luxuryToast" class="luxury-toast hidden">
+    <span id="toastIcon">✦</span>
+    <span id="toastMessage">İşlem başarılı</span>
+  </div>
+
+  <script src="firebase_config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

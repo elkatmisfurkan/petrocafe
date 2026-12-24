@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETRO CAFE by Çağlar | Tek Sabit QR Kod Baskı Stüdyosu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Yüksek Hata Düzeltmeli (ECC-H %30) İstemci Tarafı QR Üretici -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --gold: #c9963f;
+      --gold-light: #f6da94;
+      --obsidian: #050403;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090807;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 24px;
+    }
+    .control-bar {
+      max-width: 920px;
+      margin: 0 auto 28px;
+      background: #12100d;
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+    }
+    .cb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cb-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cb-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(246,218,148,0.45);
+      background: #000;
+      object-fit: contain;
+    }
+    .cb-top h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      color: var(--gold-light);
+      letter-spacing: 0.6px;
+    }
+    .cb-sub {
+      font-size: 11.5px;
+      color: #b7a688;
+      margin-top: 2px;
+    }
+    .cb-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cb-row input[type="text"] {
+      flex: 1;
+      min-width: 260px;
+      background: #070605;
+      border: 1px solid rgba(201,150,63,0.35);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: #070605;
+      border: 1px solid rgba(201,150,63,0.28);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #f6da94, #c78e3b);
+      color: #130d07;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+    .btn-gold { background: linear-gradient(135deg, #f6da94, #c78e3b); color: #130d07; }
+    .btn-print { background: #10b981; color: #fff; }
+    .btn-upload {
+      background: rgba(201, 150, 63, 0.14);
+      border: 1px solid rgba(246, 218, 148, 0.45);
+      color: var(--gold-light);
+    }
+    .btn-dl {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #f6da94, #c78e3b);
+      border: none;
+      color: #130d07;
+      padding: 12px 18px;
+      font-size: 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      width: 100%;
+    }
+    .ready-link {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #c7b89c;
+      align-items: center;
+    }
+    .ready-link a {
+      color: var(--gold-light);
+      text-decoration: none;
+      border: 1px solid rgba(201,150,63,0.45);
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(201,150,63,0.10);
+      font-weight: 700;
+    }
+    .info-note {
+      font-size: 12px;
+      color: #d6c8b0;
+      background: rgba(201, 150, 63, 0.11);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 8px;
+      line-height: 1.55;
+    }
+
+    /* Single Flagship Card Stage */
+    .stage {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .qr-stand-card {
+      position: relative;
+      background: radial-gradient(circle at 50% 54%, rgba(204,152,66,0.18) 0%, rgba(0,0,0,1) 66%), #000000;
+      border: 2.5px solid var(--gold);
+      border-radius: 28px;
+      padding: 36px 32px 30px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.82);
+      overflow: hidden;
+    }
+    .qr-stand-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(246, 218, 148, 0.36);
+      border-radius: 21px;
+      pointer-events: none;
+    }
+
+    .qr-stand-card.theme-ivory {
+      background: #fbf6ec;
+      border: 2.5px solid #b5802e;
+      color: #16110a;
+      box-shadow: 0 20px 54px rgba(0,0,0,0.38);
+    }
+    .qr-stand-card.theme-ivory::before {
+      border-color: rgba(181, 128, 46, 0.38);
+    }
+    .qr-stand-card.theme-ivory .qtc-logo-wrap {
+      background: #000000;
+      padding: 14px 20px;
+      border-radius: 18px;
+      border: 1.5px solid #b5802e;
+    }
+    .qr-stand-card.theme-ivory .qtc-cta { color: #16110a; }
+    .qr-stand-card.theme-ivory .qtc-steps { color: #6b583e; }
+    .qr-stand-card.theme-ivory .qtc-sig { color: #9a7d4e; }
+
+    .qtc-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .qtc-logo-img {
+      width: 210px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+    }
+    .qr-stand-card.theme-ivory .qtc-logo-img {
+      mix-blend-mode: normal;
+      width: 190px;
+    }
+    .qtc-divider {
+      width: 68%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4a359, transparent);
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .qtc-qr-box {
+      background: #fbf6ec;
+      padding: 12px;
+      border-radius: 22px;
+      margin-bottom: 20px;
+      border: 3px solid #e0b462;
+      outline: 1px solid rgba(246, 218, 148, 0.45);
+      outline-offset: -6px;
+      box-shadow: 0 14px 36px rgba(201, 150, 63, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .qtc-qr-box canvas {
+      width: 280px;
+      height: 280px;
+      display: block;
+    }
+    .qtc-pill {
+      background: linear-gradient(135deg, #f6da94, #c78e3b);
+      color: #140e07;
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: 1.8px;
+      padding: 8px 22px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .qtc-cta {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fcf7eb;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .qtc-steps {
+      font-size: 11.5px;
+      color: #c4af86;
+      letter-spacing: 0.3px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .qtc-sig {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
+      color: #947e56;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-dl { position: relative; z-index: 1; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .control-bar, .btn-dl { display: none !important; }
+      .stage { max-width: 100%; padding: 36px; display: flex; justify-content: center; }
+      .qr-stand-card {
+        width: 440px;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="control-bar">
+    <div class="cb-top">
+      <div class="cb-brand">
+        <img src="logo-icon.png" alt="PetroCafe" />
+        <div>
+          <h1>PETRO CAFE by Çağlar • Tek Sabit QR Stüdyosu</h1>
+          <div class="cb-sub">Tek QR okut → Menüyü incele → Sipariş verirken masanı seç</div>
+        </div>
+      </div>
+      <button class="btn btn-print" onclick="window.print()">🖨️ Yazdır / PDF Kaydet</button>
+    </div>
+
+    <div class="cb-row">
+      <div class="seg-group">
+        <button type="button" class="seg-btn active" id="themeObsidianBtn" onclick="window.setQrTheme('obsidian')">
+          🖤 Obsidyen & Altın (Resmi)
+        </button>
+        <button type="button" class="seg-btn" id="themeIvoryBtn" onclick="window.setQrTheme('ivory')">
+          🤍 Fildişi & Altın (Açık)
+        </button>
+      </div>
+
+      <label class="btn btn-upload" for="logoFileInput">
+        🖼️ QR İçi Amblemi Değiştir
+        <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="window.handleLogoUpload(event)" />
+      </label>
+
+      <div class="ready-link">
+        <a href="petrocafe_qr.png" target="_blank">📐 Matbaalık Hazır Dosya (1400×1960 PNG)</a>
+      </div>
+    </div>
+
+    <div class="cb-row">
+      <input
+        type="text"
+        id="baseUrlInput"
+        value="https://elkatmisfurkan.github.io/petrocafe"
+        placeholder="İleride alacağınız domain örn: https://petrocafe.com"
+      />
+      <button class="btn btn-gold" onclick="window.renderQrCard()">🔄 QR Güncelle</button>
+    </div>
+
+    <div class="info-note">
+      <strong>💡 Gerçek Hayat Kullanımı:</strong> Masa masa ayrı QR basmanıza gerek yoktur. Bu <strong>tek sabit QR</strong>'ı tüm masalara veya pleksi standlara koyabilirsiniz. Müşteri kamerasıyla okuttuğunda menü doğrudan açılır; <strong>sipariş verirken, garson çağırırken veya hesap isterken</strong> sistem tek dokunuşla masasını seçmesini ister ve işlemi anında iletir.
+    </div>
+  </div>
+
+  <div class="stage">
+    <div id="qrStandCard" class="qr-stand-card">
+      <div class="qtc-logo-wrap">
+        <img class="qtc-logo-img" src="logo-full.png" alt="Petro Cafe by Çağlar" />
+      </div>
+      <div class="qtc-divider"></div>
+      <div class="qtc-qr-box">
+        <canvas id="qrCanvas"></canvas>
+      </div>
+      <div class="qtc-pill">DİJİTAL MENÜ  •  SİPARİŞ</div>
+      <div class="qtc-cta">Kameranızı Okutun, Keyfinize Bakın</div>
+      <div class="qtc-steps">1. QR'ı Okut  ·  2. Menüyü İncele  ·  3. Siparişte Masanı Seç</div>
+      <div class="qtc-divider" style="width:44%; margin-bottom:12px;"></div>
+      <div class="qtc-sig">PETRO CAFE  ·  ROASTERY & KITCHEN</div>
+      <button type="button" class="btn-dl" onclick="window.downloadFullCardPng()">
+        ⬇️ Baskıya Hazır Tam Kartı İndir (1400×1960 PNG)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let qrTheme = 'obsidian'; // 'obsidian' | 'ivory'
+
+    const headerLogoImg = new Image();
+    headerLogoImg.crossOrigin = 'anonymous';
+    headerLogoImg.src = 'logo-full.png';
+
+    let activeIconImg = new Image();
+    activeIconImg.crossOrigin = 'anonymous';
+    activeIconImg.src = 'logo-icon.png';
+    activeIconImg.onload = () => window.renderQrCard();
+    activeIconImg.onerror = () => window.renderQrCard();
+
+    window.setQrTheme = function (theme) {
+      qrTheme = theme;
+      document.getElementById('themeObsidianBtn').classList.toggle('active', theme === 'obsidian');
+      document.getElementById('themeIvoryBtn').classList.toggle('active', theme === 'ivory');
+      document.getElementById('qrStandCard').classList.toggle('theme-ivory', theme === 'ivory');
+      window.renderQrCard();
+    };
+
+    window.handleLogoUpload = function (evt) {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          activeIconImg = img;
+          window.renderQrCard();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    function drawBrandedQrCanvas(canvas, dataUrl) {
+      const size = 760;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#fbf6ec';
+      ctx.fillRect(0, 0, size, size);
+
+      if (typeof window.qrcode === 'function') {
+        const qr = window.qrcode(0, 'H'); // ECC-H: %30 hata düzeltme
+        qr.addData(dataUrl);
+        qr.make();
+
+        const n = qr.getModuleCount();
+        const margin = 44;
+        const avail = size - margin * 2;
+        const cell = avail / n;
+
+        const isFinder = (r, c) =>
+          (r < 7 && c < 7) ||
+          (r < 7 && c >= n - 7) ||
+          (r >= n - 7 && c < 7);
+
+        const badgeSize = Math.round(avail * 0.228);
+        const clearHalf = badgeSize / 2 + cell * 0.85;
+        const center = size / 2;
+
+        ctx.fillStyle = '#0e0a07';
+        const dotScale = 0.86;
+        const dotPad = (1 - dotScale) * 0.5 * cell;
+        const dotR = cell * 0.30;
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (!qr.isDark(r, c) || isFinder(r, c)) continue;
+            const cx = margin + (c + 0.5) * cell;
+            const cy = margin + (r + 0.5) * cell;
+            if (Math.abs(cx - center) < clearHalf && Math.abs(cy - center) < clearHalf) continue;
+            ctx.beginPath();
+            ctx.roundRect(
+              margin + c * cell + dotPad,
+              margin + r * cell + dotPad,
+              cell * dotScale,
+              cell * dotScale,
+              dotR
+            );
+            ctx.fill();
+          }
+        }
+
+        const finders = [[0, 0], [0, n - 7], [n - 7, 0]];
+        for (const [fr, fc] of finders) {
+          const fx = margin + fc * cell;
+          const fy = margin + fr * cell;
+          ctx.fillStyle = '#0e0a07';
+          ctx.beginPath();
+          ctx.roundRect(fx, fy, 7 * cell, 7 * cell, cell * 1.45);
+          ctx.fill();
+
+          ctx.fillStyle = '#fbf6ec';
+          ctx.beginPath();
+          ctx.roundRect(fx + cell, fy + cell, 5 * cell, 5 * cell, cell * 0.95);
+          ctx.fill();
+
+          ctx.fillStyle = '#b67d28';
+          ctx.beginPath();
+          ctx.roundRect(fx + 2 * cell, fy + 2 * cell, 3 * cell, 3 * cell, cell * 0.65);
+          ctx.fill();
+        }
+
+        overlayCenterLogo(ctx, size, badgeSize);
+      } else {
+        const fallback = new Image();
+        fallback.crossOrigin = 'anonymous';
+        fallback.onload = () => {
+          ctx.drawImage(fallback, 28, 28, size - 56, size - 56);
+          overlayCenterLogo(ctx, size, Math.round(size * 0.21));
+        };
+        fallback.src = `https://api.qrserver.com/v1/create-qr-code/?ecc=H&size=700x700&margin=6&data=${encodeURIComponent(dataUrl)}`;
+      }
+    }
+
+    function overlayCenterLogo(ctx, size, boxSize) {
+      const bx = (size - boxSize) / 2;
+      const by = (size - boxSize) / 2;
+      const r = boxSize * 0.24;
+
+      ctx.fillStyle = '#fbf6ec';
+      ctx.beginPath();
+      ctx.roundRect(bx - 8, by - 8, boxSize + 16, boxSize + 16, r + 6);
+      ctx.fill();
+
+      const grad = ctx.createLinearGradient(bx, by, bx + boxSize, by + boxSize);
+      grad.addColorStop(0, '#96621c');
+      grad.addColorStop(0.5, '#f6da94');
+      grad.addColorStop(1, '#96621c');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, boxSize, boxSize, r);
+      ctx.fill();
+
+      const ring = Math.max(5, Math.round(boxSize * 0.048));
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.roundRect(bx + ring, by + ring, boxSize - ring * 2, boxSize - ring * 2, Math.max(6, r - ring));
+      ctx.fill();
+
+      if (activeIconImg && activeIconImg.complete && activeIconImg.naturalWidth > 0) {
+        const inner = boxSize - ring * 2 - 6;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(bx + ring + 3, by + ring + 3, inner, inner, Math.max(5, r - ring - 3));
+        ctx.clip();
+        ctx.drawImage(activeIconImg, bx + ring + 3, by + ring + 3, inner, inner);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#f6da94';
+        ctx.font = '800 50px Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('P', size / 2, size / 2);
+      }
+    }
+
+    function makeCardGoldGradient(ctx, w, h) {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#92621c');
+      g.addColorStop(0.24, '#f7dc98');
+      g.addColorStop(0.50, '#c69038');
+      g.addColorStop(0.76, '#f5d68a');
+      g.addColorStop(1, '#8a5a18');
+      return g;
+    }
+
+    function drawDiamond(ctx, x, y, r, fill) {
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.lineTo(x + r, y);
+      ctx.lineTo(x, y + r);
+      ctx.lineTo(x - r, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    window.renderQrCard = function () {
+      const base = document.getElementById('baseUrlInput').value.trim().replace(/\/+$/, '');
+      const canvas = document.getElementById('qrCanvas');
+      if (canvas && base) {
+        drawBrandedQrCanvas(canvas, base);
+      }
+    };
+
+    window.downloadFullCardPng = function () {
+      const qrCanvas = document.getElementById('qrCanvas');
+      if (!qrCanvas) return;
+
+      const W = 1400;
+      const H = 1960;
+      const out = document.createElement('canvas');
+      out.width = W;
+      out.height = H;
+      const ctx = out.getContext('2d');
+      const isIvory = qrTheme === 'ivory';
+
+      ctx.fillStyle = isIvory ? '#fbf6ec' : '#000000';
+      ctx.fillRect(0, 0, W, H);
+
+      if (!isIvory) {
+        const glow = ctx.createRadialGradient(W / 2, 1020, 60, W / 2, 1020, 680);
+        glow.addColorStop(0, 'rgba(204,152,66,0.19)');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const gold = makeCardGoldGradient(ctx, W, H);
+
+      // Art-Deco double border
+      const m = 44;
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.roundRect(m, m, W - m * 2, H - m * 2, 44);
+      ctx.stroke();
+
+      ctx.strokeStyle = isIvory ? 'rgba(181,128,46,0.45)' : 'rgba(246,218,148,0.38)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(m + 20, m + 20, W - (m + 20) * 2, H - (m + 20) * 2, 28);
+      ctx.stroke();
+
+      // Corner L accents
+      const cm = m + 38;
+      const cl = 76;
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 6;
+      const corners = [
+        [[cm, cm + cl], [cm, cm], [cm + cl, cm]],
+        [[W - cm - cl, cm], [W - cm, cm], [W - cm, cm + cl]],
+        [[cm, H - cm - cl], [cm, H - cm], [cm + cl, H - cm]],
+        [[W - cm - cl, H - cm], [W - cm, H - cm], [W - cm, H - cm - cl]]
+      ];
+      for (const pts of corners) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        ctx.lineTo(pts[1][0], pts[1][1]);
+        ctx.lineTo(pts[2][0], pts[2][1]);
+        ctx.stroke();
+      }
+      drawDiamond(ctx, W / 2, m, 9, gold);
+      drawDiamond(ctx, W / 2, H - m, 9, gold);
+
+      // Top logo
+      let curY = 104;
+      if (headerLogoImg && headerLogoImg.complete && headerLogoImg.naturalWidth > 0) {
+        const lw = 570;
+        const lh = Math.round(lw * (headerLogoImg.naturalHeight / headerLogoImg.naturalWidth));
+        if (isIvory) {
+          ctx.fillStyle = '#000000';
+          ctx.beginPath();
+          ctx.roundRect((W - lw) / 2 - 30, curY - 16, lw + 60, lh + 32, 26);
+          ctx.fill();
+          ctx.strokeStyle = gold;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+        ctx.save();
+        if (!isIvory) ctx.globalCompositeOperation = 'lighten';
+        ctx.drawImage(headerLogoImg, (W - lw) / 2, curY, lw, lh);
+        ctx.restore();
+        curY += lh + 30;
+      }
+
+      // Gold diamond divider
+      ctx.fillStyle = gold;
+      ctx.fillRect(W / 2 - 310, curY - 1, 282, 2);
+      ctx.fillRect(W / 2 + 28, curY - 1, 282, 2);
+      drawDiamond(ctx, W / 2, curY, 10, gold);
+      curY += 44;
+
+      // Jewel-framed QR plaque
+      const pSz = 810;
+      const px = (W - pSz) / 2;
+      ctx.fillStyle = '#fbf6ec';
+      ctx.beginPath();
+      ctx.roundRect(px, curY, pSz, pSz, 48);
+      ctx.fill();
+      ctx.drawImage(qrCanvas, px + 18, curY + 18, pSz - 36, pSz - 36);
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(px + 2, curY + 2, pSz - 4, pSz - 4, 46);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(204,152,66,0.65)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(px + 14, curY + 14, pSz - 28, pSz - 28, 34);
+      ctx.stroke();
+      curY += pSz + 58;
+
+      // Gold pill badge
+      const pw = 560;
+      const ph = 72;
+      ctx.fillStyle = gold;
+      ctx.beginPath();
+      ctx.roundRect((W - pw) / 2, curY, pw, ph, 36);
+      ctx.fill();
+      ctx.fillStyle = '#100b06';
+      ctx.font = '800 29px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('DİJİTAL MENÜ  •  SİPARİŞ', W / 2, curY + ph / 2 + 1);
+      curY += ph + 72;
+
+      // Main CTA
+      ctx.fillStyle = isIvory ? '#16110a' : '#fcf7eb';
+      ctx.font = '700 44px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Kameranızı Okutun, Keyfinize Bakın', W / 2, curY);
+      curY += 68;
+
+      // Real-life flow line
+      ctx.fillStyle = isIvory ? '#6b583e' : '#c4af86';
+      ctx.font = '400 26px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText("1. QR'ı Okut   ·   2. Menüyü İncele   ·   3. Siparişte Masanı Seç", W / 2, curY);
+      curY += 56;
+
+      // Bottom divider & signature
+      ctx.fillStyle = gold;
+      ctx.fillRect(W / 2 - 190, curY - 1, 162, 2);
+      ctx.fillRect(W / 2 + 28, curY - 1, 162, 2);
+      drawDiamond(ctx, W / 2, curY, 9, gold);
+      curY += 44;
+
+      ctx.fillStyle = isIvory ? '#8f7446' : '#947e56';
+      ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('PETRO CAFE  ·  ROASTERY & KITCHEN', W / 2, curY);
+
+      const link = document.createElement('a');
+      link.download = 'petrocafe_qr.png';
+      link.href = out.toDataURL('image/png');
+      link.click();
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.renderQrCard();
+    });
+  </script>
+</body>
+</html>
