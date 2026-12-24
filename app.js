@@ -670,24 +670,32 @@ function refreshAllViews() {
 }
 
 function updateHeroSpotlight() {
+  const imgEl = document.getElementById('heroSpotlightImg');
+  if (!imgEl) return;
   const spot = state.catalog.find(i => i.isSignature) || state.catalog[0];
   if (!spot) return;
   state.spotlightProductId = spot.id;
-  document.getElementById('heroSpotlightImg').src = spot.image;
-  document.getElementById('heroSpotlightPrice').textContent = `${spot.price.toFixed(0)} ₺`;
-  document.getElementById('heroSpotlightKcal').textContent = `🔥 ${spot.kcal}`;
-  document.getElementById('heroSpotlightPrep').textContent = `⏱️ ${spot.prep} servis`;
-  document.getElementById('heroSpotlightTitle').textContent = spot.name;
-  document.getElementById('heroSpotlightDesc').textContent = spot.desc;
+  imgEl.src = spot.image;
+  const priceEl = document.getElementById('heroSpotlightPrice');
+  const kcalEl = document.getElementById('heroSpotlightKcal');
+  const prepEl = document.getElementById('heroSpotlightPrep');
+  const titleEl = document.getElementById('heroSpotlightTitle');
+  const descEl = document.getElementById('heroSpotlightDesc');
+  if (priceEl) priceEl.textContent = `${spot.price.toFixed(0)} ₺`;
+  if (kcalEl) kcalEl.textContent = spot.kcal;
+  if (prepEl) prepEl.textContent = spot.prep;
+  if (titleEl) titleEl.textContent = spot.name;
+  if (descEl) descEl.textContent = spot.desc;
 }
 
 window.openSpotlightProduct = function () {
   window.openProductModalById(state.spotlightProductId);
 };
 
-// Render Chef & Barista Signature Carousel
+// Render Chef & Barista Signature Carousel (if present)
 function renderSignatureCarousel() {
   const track = document.getElementById('signatureCarousel');
+  if (!track) return;
   const signatures = state.catalog.filter(item => item.isSignature);
   const list = signatures.length > 0 ? signatures : state.catalog.slice(0, 6);
 
@@ -697,17 +705,10 @@ function renderSignatureCarousel() {
       <article class="sig-card" onclick="window.openProductModalById('${item.id}')">
         <div class="sig-card-media">
           <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" />
-          <span class="sig-badge-top">✦ ${escapeHtml(item.badge)}</span>
         </div>
         <div class="sig-card-body">
           <h4>${escapeHtml(item.name)}</h4>
-          <p>${escapeHtml(item.desc)}</p>
-          <div class="sig-card-footer">
-            <span class="sig-price">${item.price.toFixed(0)} ₺</span>
-            <button type="button" class="sig-quick-btn" onclick="event.stopPropagation(); window.openProductModalById('${item.id}')">
-              Özelleştir +
-            </button>
-          </div>
+          <span class="sig-price">${item.price.toFixed(0)} ₺</span>
         </div>
       </article>
     `
@@ -717,46 +718,47 @@ function renderSignatureCarousel() {
 
 window.scrollSignatureCarousel = function (dir) {
   const track = document.getElementById('signatureCarousel');
-  track.scrollBy({ left: dir * 340, behavior: 'smooth' });
+  if (track) track.scrollBy({ left: dir * 340, behavior: 'smooth' });
 };
+
+// Sade kategori etiketleri
+function getShortCategoryLabel(cat) {
+  const map = {
+    'Tümü': 'Tümü',
+    'İmza Kahveler': 'Kahveler',
+    'Soğuk & Buzlu': 'Soğuk',
+    'Artisan Tatlılar': 'Tatlılar',
+    'Gurme Mutfak & Tost': 'Mutfak',
+    'Geleneksel & Çay': 'Çay & Türk'
+  };
+  return map[cat] || cat;
+}
 
 // Render Category Pills
 function renderCategoryTabs() {
   const categories = ['Tümü', ...new Set(state.catalog.map(i => i.category))];
-  const icons = {
-    'Tümü': '✦',
-    'İmza Kahveler': '☕',
-    'Soğuk & Buzlu': '🧊',
-    'Artisan Tatlılar': '🍰',
-    'Gurme Mutfak & Tost': '🍔',
-    'Geleneksel & Çay': '🫖'
-  };
-
   const track = document.getElementById('categoryTabsTrack');
+  if (!track) return;
   track.innerHTML = categories
     .map(cat => {
       const active = cat === state.selectedCategory ? 'active' : '';
-      return `
-        <button type="button" class="cat-pill-btn ${active}" onclick="window.selectCategory('${cat}')">
-          <span>${icons[cat] || '✦'}</span>
-          <span>${escapeHtml(cat)}</span>
-        </button>
-      `;
+      return `<button type="button" role="tab" aria-selected="${cat === state.selectedCategory}" class="cat-pill-btn ${active}" onclick="window.selectCategory('${cat}')">${escapeHtml(getShortCategoryLabel(cat))}</button>`;
     })
     .join('');
 }
 
 window.selectCategory = function (cat) {
   state.selectedCategory = cat;
-  document.getElementById('currentCategoryTitle').textContent =
-    cat === 'Tümü' ? 'Tüm Reserve Koleksiyonu' : cat;
+  const titleEl = document.getElementById('currentCategoryTitle');
+  if (titleEl) titleEl.textContent = cat === 'Tümü' ? 'Menü' : getShortCategoryLabel(cat);
   renderCategoryTabs();
   renderProductGrid();
 };
 
-// Render Main Product Grid
+// Render Modern Mobile-First Product Cards
 function renderProductGrid() {
   const grid = document.getElementById('productGrid');
+  if (!grid) return;
   const q = state.searchQuery.trim().toLowerCase();
 
   const filtered = state.catalog.filter(item => {
@@ -769,7 +771,13 @@ function renderProductGrid() {
     return catOk && searchOk;
   });
 
-  document.getElementById('menuCountBadge').textContent = `${filtered.length} Lezzet`;
+  const countEl = document.getElementById('menuCountBadge');
+  if (countEl) countEl.textContent = `${filtered.length} ürün`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state">Aramanıza uygun ürün bulunamadı.</div>`;
+    return;
+  }
 
   grid.innerHTML = filtered
     .map(item => {
@@ -778,40 +786,30 @@ function renderProductGrid() {
         .reduce((acc, ci) => acc + ci.qty, 0);
 
       return `
-        <article class="product-luxury-card" onclick="window.openProductModalById('${item.id}')">
-          <div class="plc-media">
-            <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" />
-            <div class="plc-media-gradient"></div>
-            <span class="plc-badge">${escapeHtml(item.badge)}</span>
-            ${inCartQty > 0 ? `<span class="plc-qty-badge">Tepside: ${inCartQty}</span>` : ''}
-            <div class="plc-meta-strip">
-              <span>⏱️ ${item.prep}</span>
-              <span>🔥 ${item.kcal}</span>
+        <article class="menu-card" onclick="window.openProductModalById('${item.id}')">
+          <div class="mc-info">
+            <div class="mc-head">
+              <div class="mc-title-row">
+                <h3 class="mc-title">${escapeHtml(item.name)}</h3>
+                ${item.isSignature ? '<span class="mc-sig-tag">★ İmza</span>' : ''}
+              </div>
+              <p class="mc-desc">${escapeHtml(item.desc)}</p>
+            </div>
+            <div class="mc-price-row">
+              <span class="mc-price">${item.price.toFixed(0)} ₺</span>
+              ${inCartQty > 0 ? `<span class="mc-in-cart">Sepette ${inCartQty}</span>` : ''}
             </div>
           </div>
-          <div class="plc-body">
-            <h4 class="plc-title">${escapeHtml(item.name)}</h4>
-            <p class="plc-desc">${escapeHtml(item.desc)}</p>
-            <div class="plc-footer">
-              <span class="plc-price">${item.price.toFixed(0)} ₺</span>
-              <div class="plc-actions">
-                <button
-                  type="button"
-                  class="plc-customize-btn"
-                  onclick="event.stopPropagation(); window.openProductModalById('${item.id}')"
-                >
-                  Özelleştir
-                </button>
-                <button
-                  type="button"
-                  class="plc-add-btn"
-                  title="Hızlı Ekle"
-                  onclick="event.stopPropagation(); window.quickAddProduct('${item.id}')"
-                >
-                  +
-                </button>
-              </div>
-            </div>
+          <div class="mc-media">
+            <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" />
+            <button
+              type="button"
+              class="mc-add-btn ${inCartQty > 0 ? 'has-qty' : ''}"
+              aria-label="${escapeHtml(item.name)} ekle"
+              onclick="event.stopPropagation(); window.quickAddProduct('${item.id}')"
+            >
+              ${inCartQty > 0 ? inCartQty : '+'}
+            </button>
           </div>
         </article>
       `;
@@ -829,8 +827,8 @@ window.openProductModalById = function (productId) {
   state.modalSelections = {};
 
   document.getElementById('pModalImg').src = product.image;
-  document.getElementById('pModalCategoryBadge').textContent = product.category.toUpperCase();
-  document.getElementById('pModalMetaBadge').textContent = `⏱️ ${product.prep} · 🔥 ${product.kcal}`;
+  document.getElementById('pModalCategoryBadge').textContent = getShortCategoryLabel(product.category).toUpperCase();
+  document.getElementById('pModalMetaBadge').textContent = product.prep || '';
   document.getElementById('pModalTitle').textContent = product.name;
   document.getElementById('pModalBasePrice').textContent = `${product.price.toFixed(0)} ₺`;
   document.getElementById('pModalDesc').textContent = product.desc;
@@ -1179,13 +1177,25 @@ window.submitOrder = async function () {
 
 function activateLiveOrderTracker(codeText) {
   const tracker = document.getElementById('sidebarLiveTracker');
-  tracker.classList.remove('hidden');
-  document.getElementById('trackerOrderCode').textContent = codeText;
-  document.getElementById('trackerStatusHeadline').textContent = 'Siparişiniz Alındı';
+  if (tracker) tracker.classList.remove('hidden');
+  const codeEl = document.getElementById('trackerOrderCode');
+  const headEl = document.getElementById('trackerStatusHeadline');
+  if (codeEl) codeEl.textContent = codeText;
+  if (headEl) headEl.textContent = 'Siparişiniz Alındı';
 
-  document.getElementById('tsStep1').classList.add('active');
-  document.getElementById('tsStep2').classList.remove('active');
-  document.getElementById('tsStep3').classList.remove('active');
+  const s1 = document.getElementById('tsStep1');
+  const s2 = document.getElementById('tsStep2');
+  const s3 = document.getElementById('tsStep3');
+  if (s1) s1.classList.add('active');
+  if (s2) s2.classList.remove('active');
+  if (s3) s3.classList.remove('active');
+
+  const mTracker = document.getElementById('mobileLiveTracker');
+  const mCode = document.getElementById('mTrackerOrderCode');
+  const mHead = document.getElementById('mTrackerStatusHeadline');
+  if (mTracker) mTracker.classList.remove('hidden');
+  if (mCode) mCode.textContent = codeText;
+  if (mHead) mHead.textContent = 'Siparişiniz Alındı';
 }
 
 function connectSilentStatusListener() {
@@ -1199,15 +1209,21 @@ function connectSilentStatusListener() {
         const statusData = JSON.parse(wrapper.message);
         if (!state.tableName) return;
         if (String(statusData.tableName || '').toLowerCase() === state.tableName.toLowerCase()) {
+          const headEl = document.getElementById('trackerStatusHeadline');
+          const mHead = document.getElementById('mTrackerStatusHeadline');
+          const s2 = document.getElementById('tsStep2');
+          const s3 = document.getElementById('tsStep3');
           if (statusData.status === 'preparing') {
-            document.getElementById('tsStep2').classList.add('active');
-            document.getElementById('trackerStatusHeadline').textContent = 'Baristamız Hazırlıyor ☕';
-            showToast('☕', `${state.tableName}: Siparişiniz hazırlanmaya başladı.`);
+            if (s2) s2.classList.add('active');
+            if (headEl) headEl.textContent = 'Hazırlanıyor ☕';
+            if (mHead) mHead.textContent = 'Hazırlanıyor ☕';
+            showToast('☕', `${state.tableName}: Hazırlanıyor.`);
           } else if (statusData.status === 'ready') {
-            document.getElementById('tsStep2').classList.add('active');
-            document.getElementById('tsStep3').classList.add('active');
-            document.getElementById('trackerStatusHeadline').textContent = 'Masanıza Servis Ediliyor ✨';
-            showToast('✨', `${state.tableName}: Siparişiniz masanıza servis ediliyor.`);
+            if (s2) s2.classList.add('active');
+            if (s3) s3.classList.add('active');
+            if (headEl) headEl.textContent = 'Serviste ✨';
+            if (mHead) mHead.textContent = 'Serviste ✨';
+            showToast('✨', `${state.tableName}: Siparişiniz yolda.`);
           }
         }
       } catch (_) {}
